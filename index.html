@@ -2,63 +2,119 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ҰБТ PRO</title>
+<meta name="theme-color" content="#f6bfd3">
+<title>ҰБТ PRO — дайындық платформасы</title>
 <style>
-:root{--pink:#f6b8cf;--pink2:#fde7ef;--hot:#e879a5;--ink:#352633;--muted:#806f7a;--white:#fff;--line:#f1dce5}
-*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:var(--ink);font:15px/1.5 Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}
-.logo{font-size:22px;font-weight:800;color:#d95f91}.logo span{color:#44313d}
-nav{display:flex;gap:18px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:#d95f91}
-.wrap{max-width:1100px;margin:28px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#fde5ee,#fff);border:1px solid #f6d2e0;border-radius:24px;padding:30px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center}
-h1{font-size:36px;line-height:1.15;margin:0 0 12px}.pink{color:#d95f91}.sub{color:var(--muted);max-width:560px}.hero-art{background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 10px 30px #e9bfd033}.hero-art .big{font-size:62px}
-.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--hot);color:white;font-weight:700;cursor:pointer}.btn.light{background:white;color:#c85e8b;border:1px solid #edbfd1}.btn:focus{outline:3px solid #f6b8cf}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}h2{font-size:22px;margin:0}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.subject,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #9b607015}
-.subject{display:flex;align-items:center;gap:13px}.emoji{width:48px;height:48px;border-radius:15px;background:var(--pink2);display:grid;place-items:center;font-size:24px}.subject strong{display:block}.subject small{color:var(--muted)}
-.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.upload{border:2px dashed #e9a9c2;border-radius:16px;padding:22px;text-align:center;background:#fff9fc}.upload .camera{font-size:34px}
-input[type=file]{display:none}.file-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff4f8;border-radius:14px;padding:13px}.stat b{font-size:23px;color:#d95f91;display:block}
-.progress{height:9px;background:#f8e4ec;border-radius:9px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:#e879a5;border-radius:9px}
-.result{margin-top:14px;display:none}.question{padding:13px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.option{display:block;margin:7px 0;color:#5f505a}
+:root{--pink:#e879a5;--pink2:#fde8f0;--pink3:#fff5f9;--ink:#352633;--muted:#806f7a;--line:#f0d8e2;--white:#fff;--green:#27845c;--red:#c54f67}
+*{box-sizing:border-box}body{margin:0;background:#fff9fc;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;color:#d65f8d;white-space:nowrap}.logo span{color:var(--ink)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{font-size:14px;color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:#d65f8d}
+.wrap{max-width:1120px;margin:24px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#fce0eb,#fff);border:1px solid #f4cddd;border-radius:23px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.15;margin:0 0 9px}.pink{color:#d65f8d}.muted{color:var(--muted)}.hero p{max-width:620px;margin:8px 0 15px}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--pink);color:white;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(.97)}.btn.secondary{background:#fff;color:#c65d89;border:1px solid #edbfd1}.btn.ghost{background:var(--pink2);color:#a64e73}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-icon{font-size:66px;background:#fff;border-radius:20px;padding:15px;min-width:125px;text-align:center}
+.section{margin-top:27px;scroll-margin-top:82px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:13px}h2{font-size:22px;margin:0}h3{font-size:17px;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 4px 16px #9b607010}.subject{display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;color:inherit;width:100%}.subject:hover{border-color:#e99ab8;background:#fffafd}.emoji{width:46px;height:46px;border-radius:14px;background:var(--pink2);display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.subject strong{display:block}.subject small{color:var(--muted)}.subject .arrow{margin-left:auto;color:#d65f8d;font-size:20px}
+.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--pink3);border-radius:13px;padding:12px}.stat b{font-size:23px;color:#d65f8d;display:block}
+.progress{height:8px;background:#f8e4ec;border-radius:9px;overflow:hidden;margin:6px 0 12px}.progress i{display:block;height:100%;background:#e879a5;border-radius:9px}
+.subject-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:8px 12px;cursor:pointer}.chip.active{background:var(--pink2);border-color:#e9a9c2;color:#a64e73;font-weight:800}
+.question{border-bottom:1px solid var(--line);padding:15px 0}.question:last-child{border:0}.answers{display:grid;gap:8px;margin-top:10px}.answer{border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:left;background:#fff;color:var(--ink);cursor:pointer}.answer:hover{border-color:var(--pink)}.answer.selected{border-color:var(--pink);background:var(--pink3)}.answer.correct{border-color:#78b99a;background:#effaf4}.answer.wrong{border-color:#e49aa8;background:#fff1f3}.feedback{font-size:13px;margin-top:8px;color:var(--muted)}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.hidden{display:none!important}
+.upload{border:2px dashed #e9a9c2;border-radius:15px;padding:18px;text-align:center;background:#fff9fc}.upload input{display:none}.file-preview{max-width:100%;max-height:220px;border-radius:12px;margin-top:12px}
+.resultbox{background:#fff6fa;border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:12px}
 footer{text-align:center;color:var(--muted);padding:28px}
-@media(max-width:760px){nav{gap:9px;font-size:13px}.hero,.columns{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}h1{font-size:29px}.hero-art{display:none}}
-@media(max-width:480px){nav a:nth-child(n+3){display:none}.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.hero{padding:22px}}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:21px}.hero-icon{display:none}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding:0 13px}.statrow{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:20px}}
 </style>
 </head>
 <body>
-<header><div class="logo">ҰБТ <span>PRO</span></div><nav><a href="#subjects">Пәндер</a><a href="#upload">Фото-тест</a><a href="#results">Нәтиже</a><a href="#tests">Тесттер</a></nav></header>
+<header><div class="logo">ҰБТ <span>PRO</span></div><nav><a href="#subjects">Пәндер</a><a href="#practice">Тест тапсыру</a><a href="#photo">Фото-тест</a><a href="#progress">Нәтижелерім</a></nav></header>
 <main class="wrap">
 <section class="hero">
- <div><p class="pink"><b>СЕНІҢ ҰБТ-ДАҒЫ СЕРІГІҢ</b></p><h1>Мақсатыңа бірге<br><span class="pink">жетеміз!</span></h1><p class="sub">Пәндерді қайтала, тест тапсыр, нәтижені бақыла. Кітаптағы немесе дәптердегі тапсырманы фотоға түсіріп, тестке айналдыр.</p><a href="#subjects"><button class="btn">Оқуды бастау →</button></a></div>
- <div class="hero-art"><div class="big">🎀📚</div><b>Күн сайын 1% жақсырақ!</b><p class="muted">Жоспар • Тәжірибе • Нәтиже</p></div>
+ <div><div class="pink"><b>ҰБТ-ҒА ЖҮЙЕЛІ ДАЙЫНДЫҚ</b></div><h1>Бүгін дайындал —<br><span class="pink">ертең мақсатыңа жет!</span></h1><p class="muted">Пәндерді таңда, тақырыптарды қайтала, тест тапсыр және өз прогресіңді бақыла. Барлығы бір жерде.</p><button class="btn" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">Дайындықты бастау →</button></div>
+ <div class="hero-icon">🎀📚</div>
 </section>
-<div class="section-head" id="subjects"><div><h2>Оқу пәндері</h2><div class="muted">Өзіңе қажет пәнді таңда</div></div></div>
-<section class="grid">
- <div class="subject"><div class="emoji">➗</div><div><strong>Математика</strong><small>Тақырыптар мен есептер</small></div></div>
- <div class="subject"><div class="emoji">🧮</div><div><strong>Математикалық сауаттылық</strong><small>Логикалық тапсырмалар</small></div></div>
- <div class="subject"><div class="emoji">📖</div><div><strong>Оқу сауаттылығы</strong><small>Мәтінмен жұмыс</small></div></div>
- <div class="subject"><div class="emoji">🏛️</div><div><strong>Қазақстан тарихы</strong><small>Даталар мен оқиғалар</small></div></div>
- <div class="subject"><div class="emoji">💻</div><div><strong>Информатика</strong><small>Алгоритмдер мен IT</small></div></div>
- <div class="subject"><div class="emoji">🇬🇧</div><div><strong>Ағылшын тілі</strong><small>Grammar • Vocabulary</small></div></div>
-</section>
-<div class="section-head" id="upload"><div><h2>Фото арқылы тест жасау</h2><div class="muted">Галереядан таңда немесе камерамен түсір</div></div></div>
-<section class="columns">
- <div class="panel"><div class="upload"><div class="camera">📸</div><b>Тапсырманың фотосын жүкте</b><p class="muted">JPG, PNG форматтары</p>
-  <div class="file-actions"><label class="btn" for="gallery">🖼 Галереядан таңдау</label><label class="btn light" for="cameraInput">📷 Камераны ашу</label></div>
-  <input id="gallery" type="file" accept="image/*"><input id="cameraInput" type="file" accept="image/*" capture="environment">
-  <div id="preview"></div>
- </div><p class="muted">Пәнді таңда:</p><select id="subject" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px"><option>Математика</option><option>Математикалық сауаттылық</option><option>Оқу сауаттылығы</option><option>Қазақстан тарихы</option><option>Информатика</option><option>Ағылшын тілі</option></select>
- <p><button class="btn" id="make">✨ Автоматты түрде тест жасау</button></p><small class="muted">Демо-нұсқа: фото алдын ала көрсетіледі, тест үлгісі жасалады. Толық OCR/AI генерациясын кейін серверге қосамыз.</small></div>
- <div class="panel"><h2>Соңғы нәтиже</h2><div class="statrow"><div class="stat"><b>78%</b><small>Орташа балл</small></div><div class="stat"><b>12</b><small>Тест</small></div><div class="stat"><b>5</b><small>Күн қатарынан</small></div></div><h3>Пәндер бойынша</h3>
- <p>Математика <b style="float:right">82%</b></p><div class="progress"><i style="width:82%"></i></div><p>Қазақстан тарихы <b style="float:right">74%</b></p><div class="progress"><i style="width:74%"></i></div><p>Ағылшын тілі <b style="float:right">68%</b></p><div class="progress"><i style="width:68%"></i></div></div>
-</section>
-<section class="panel result" id="result"><h2>✨ Жасалған тест үлгісі</h2><p class="muted" id="resultSubject"></p><div class="question"><b>1. Тапсырма үлгісі: дұрыс жауапты таңдаңыз.</b><label class="option"><input type="radio" name="q1"> A) Бірінші жауап</label><label class="option"><input type="radio" name="q1"> B) Екінші жауап</label><label class="option"><input type="radio" name="q1"> C) Үшінші жауап</label><label class="option"><input type="radio" name="q1"> D) Төртінші жауап</label></div><div class="question"><b>2. Келесі тапсырма</b><p class="muted">Нақты сұрақтар жүктелген фотодан AI арқылы танылғаннан кейін көрсетіледі.</p></div></section>
-<div class="section-head" id="results"><h2>Нәтижелер мен статистика</h2></div><section class="grid"><div class="panel"><div class="pink">📈 Прогресс</div><h2>+12%</h2><small class="muted">Өткен аптамен салыстырғанда</small></div><div class="panel"><div class="pink">🎯 Мақсат</div><h2>100 балл</h2><small class="muted">Күнделікті дайындықпен жақында</small></div><div class="panel" id="tests"><div class="pink">📝 Тесттер</div><h2>Жаттығу</h2><small class="muted">Тақырыптық және толық сынақ тесттері</small></div></section>
-</main><footer>ҰБТ PRO · Дайындықты бүгін баста 💗</footer>
+
+<section class="section" id="subjects"><div class="section-head"><div><h2>Дайындық пәндері</h2><div class="muted">Пәнді таңдасаң, сол пәннің тестіне өтесің.</div></div></div>
+<div class="grid" id="subjectGrid"></div></section>
+
+<section class="section" id="practice"><div class="section-head"><div><h2>Тақырыптық тест</h2><div class="muted">Қысқа жаттығу тестін орындап, жауабыңды бірден тексер.</div></div></div>
+<div class="card">
+ <div class="subject-tabs" id="subjectTabs"></div>
+ <div class="quiz-top"><div><b id="quizTitle">Математика</b><div class="muted" id="quizCount">5 сұрақ</div></div><span class="pink" id="quizStep">1 / 5</span></div>
+ <div class="progress"><i id="quizProgress" style="width:20%"></i></div>
+ <div id="quizArea"></div>
+ <div class="quiz-top" style="margin-top:13px"><button class="btn secondary" id="restart">Қайта бастау</button><button class="btn" id="next" disabled>Келесі сұрақ →</button></div>
+ <div id="quizResult" class="resultbox hidden"></div>
+</div></section>
+
+<section class="section" id="photo"><div class="section-head"><div><h2>Фото арқылы тапсырма қосу</h2><div class="muted">Оқулықтағы немесе дәптердегі тапсырманың суретін таңда.</div></div></div>
+<div class="columns">
+ <div class="card"><div class="upload"><div style="font-size:34px">📸</div><b>Тапсырманың фотосын жүкте</b><p class="muted">Галереядан таңда немесе камерамен түсір.</p>
+ <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><label class="btn" for="gallery">🖼 Галерея</label><label class="btn secondary" for="camera">📷 Камера</label></div>
+ <input id="gallery" type="file" accept="image/*"><input id="camera" type="file" accept="image/*" capture="environment"><div id="preview"></div></div>
+ <label for="photoSubject"><b>Пән</b></label><select id="photoSubject" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:8px 0"><option>Математика</option><option>Математикалық сауаттылық</option><option>Оқу сауаттылығы</option><option>Қазақстан тарихы</option><option>Информатика</option><option>Ағылшын тілі</option></select>
+ <p class="muted" style="font-size:13px">Фото бұл прототипте алдын ала көрсетіледі. Суреттен мәтінді танып, автоматты тест құрастыру үшін кейін AI/OCR қызметін серверге қосу қажет.</p></div>
+ <div class="card"><h3>Қалай жұмыс істейді?</h3><p>1. Тапсырманың фотосын таңда.</p><p>2. Пәнін белгіле.</p><p>3. Толық нұсқада жүйе суреттегі мәтінді танып, сұрақтар мен жауап нұсқаларын автоматты құрастырады.</p><div class="resultbox"><b class="pink">Келесі мүмкіндік</b><p class="muted" style="margin-bottom:0">Фото → мәтінді тану → тест → нәтиже.</p></div></div>
+</div></section>
+
+<section class="section" id="progress"><div class="section-head"><div><h2>Менің нәтижелерім</h2><div class="muted">Тапсырған тесттеріңнің нәтижесі осы жерде сақталады.</div></div></div>
+<div class="card"><div class="statrow"><div class="stat"><b id="attempts">0</b><small>Тест саны</small></div><div class="stat"><b id="average">—</b><small>Орташа нәтиже</small></div><div class="stat"><b id="best">—</b><small>Ең жоғары нәтиже</small></div></div><div id="subjectProgress" style="margin-top:17px"></div><button class="btn secondary" id="clearProgress">Нәтижелерді тазалау</button></div></section>
+</main><footer>ҰБТ PRO · Білімге бастар жол 💗</footer>
 <script>
-const gallery=document.getElementById('gallery'), camera=document.getElementById('cameraInput'), preview=document.getElementById('preview');
-function showFile(file){if(!file)return;preview.innerHTML='';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.style.cssText='max-width:100%;max-height:190px;margin-top:14px;border-radius:12px';preview.appendChild(img);const p=document.createElement('p');p.textContent='Таңдалған файл: '+file.name;p.className='muted';preview.appendChild(p)}
-gallery.addEventListener('change',e=>showFile(e.target.files[0]));camera.addEventListener('change',e=>showFile(e.target.files[0]));
-document.getElementById('make').addEventListener('click',()=>{document.getElementById('resultSubject').textContent='Пән: '+document.getElementById('subject').value;document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+const subjects=[
+ {name:'Математика',icon:'➗',desc:'Сандар, теңдеулер, геометрия',q:[
+  ['2x + 6 = 14 теңдеуінің шешімі қандай?',['2','3','4','5'],2,'2x = 8, сондықтан x = 4.'],
+  ['25 санының 20%-ы нешеге тең?',['2','5','10','20'],1,'25 × 0,2 = 5.'],
+  ['Үшбұрыш бұрыштарының қосындысы?',['90°','180°','270°','360°'],1,'Кез келген үшбұрыштың ішкі бұрыштарының қосындысы 180°.'],
+  ['5² мәнін тап.',['10','15','20','25'],3,'5² = 5 × 5 = 25.'],
+  ['1/2 + 1/4 нешеге тең?',['1/4','1/2','3/4','1'],2,'Ортақ бөлім 4: 2/4 + 1/4 = 3/4.']]},
+ {name:'Математикалық сауаттылық',icon:'🧮',desc:'Логика және күнделікті есептер',q:[
+  ['Зат 2000 теңге тұр. 10% жеңілдікпен бағасы қанша?',['1800 тг','1900 тг','2000 тг','2100 тг'],0,'2000 теңгенің 10%-ы — 200 теңге. 2000 − 200 = 1800.'],
+  ['Автобус 3 сағатта 180 км жүрді. Орташа жылдамдығы?',['30 км/сағ','50 км/сағ','60 км/сағ','90 км/сағ'],2,'Жылдамдық = қашықтық / уақыт = 180 / 3 = 60.'],
+  ['Қатарды жалғастыр: 2, 4, 8, 16, ...',['18','24','30','32'],3,'Әр сан 2-ге көбейтіледі.'],
+  ['5 дәптер 750 теңге. Бір дәптер қанша?',['100','125','150','175'],2,'750 / 5 = 150 теңге.'],
+  ['Бір аптада неше сағат бар?',['148','156','168','172'],2,'7 × 24 = 168 сағат.']]},
+ {name:'Оқу сауаттылығы',icon:'📖',desc:'Мәтінді түсіну және талдау',q:[
+  ['Мәтіннің негізгі ойын анықтау үшін неге назар аударамыз?',['Тек тақырыпқа','Негізгі ақпарат пен автор ойына','Тек соңғы сөйлемге','Сөз санына'],1,'Негізгі ой мәтіндегі басты ақпарат пен автор жеткізген пікірден анықталады.'],
+  ['Мәтіндегі нақты дерек дегеніміз не?',['Автордың болжамы','Дәлелдеуге болатын ақпарат','Оқырман сезімі','Көркем теңеу'],1,'Нақты дерек тексеруге болатын ақпаратты білдіреді.'],
+  ['Абзац не үшін қолданылады?',['Ойды бөліктерге бөлу үшін','Мәтінді ұзарту үшін','Сөзді қысқарту үшін','Тақырыпты жасыру үшін'],0,'Абзац мәтіндегі мағыналық бөліктерді ажыратады.'],
+  ['Автор көзқарасын қайдан байқауға болады?',['Тек тыныс белгіден','Пікір мен бағалауыш сөздерден','Әріп санынан','Бет нөмірінен'],1,'Автор көзқарасы пікір, бағалау және қорытынды арқылы байқалады.'],
+  ['Мәтінге ең дәл тақырып қандай болады?',['Кездейсоқ атау','Негізгі ойды қамтитын атау','Ең ұзын сөйлем','Бірінші сөз'],1,'Тақырып мәтіннің негізгі мазмұнын ашуы керек.']]},
+ {name:'Қазақстан тарихы',icon:'🏛️',desc:'Тарихи кезеңдер мен оқиғалар',q:[
+  ['Қазақстан тәуелсіздігін қашан жариялады?',['1990 ж. 25 қазан','1991 ж. 16 желтоқсан','1992 ж. 4 маусым','1993 ж. 15 қараша'],1,'Қазақстанның мемлекеттік тәуелсіздігі 1991 жылғы 16 желтоқсанда жарияланды.'],
+  ['Қазақ хандығының негізін қалаған хандар?',['Абылай мен Әбілқайыр','Керей мен Жәнібек','Қасым мен Хақназар','Тәуке мен Есім'],1,'Қазақ хандығының негізін Керей мен Жәнібек қалады.'],
+  ['Қазақстанның ұлттық валютасы қалай аталады?',['Сом','Теңге','Рубль','Манат'],1,'Теңге 1993 жылғы 15 қарашада айналымға енгізілді.'],
+  ['«Алтын адам» қай қорғаннан табылды?',['Бесшатыр','Есік','Берел','Шілікті'],1,'Алтын адам Есік қорғанынан табылды.'],
+  ['Қазақ хандығы құрылған ғасыр?',['XIII ғасыр','XIV ғасыр','XV ғасыр','XVII ғасыр'],2,'Қазақ хандығы XV ғасырдың ортасында құрылды.']]},
+ {name:'Информатика',icon:'💻',desc:'Алгоритмдер, ақпарат, программалау',q:[
+  ['1 байтта неше бит бар?',['4','8','16','32'],1,'1 байт = 8 бит.'],
+  ['Алгоритм дегеніміз не?',['Компьютер бөлшегі','Мәселені шешу қадамдарының реті','Ақпарат өлшемі','Бағдарлама тілі ғана'],1,'Алгоритм — мақсатқа жетуге арналған нақты қадамдар тізбегі.'],
+  ['Екілік санау жүйесінде қандай цифрлар қолданылады?',['0 және 1','1 және 2','0–9','A–F'],0,'Екілік жүйеде тек 0 және 1 цифрлары қолданылады.'],
+  ['HTML не үшін қолданылады?',['Веб-беттің құрылымын белгілеу','Сурет салу ғана','Дыбыс жазу','Компьютерді жөндеу'],0,'HTML веб-беттің құрылымын сипаттайды.'],
+  ['Ақпараттың ең кіші өлшем бірлігі?',['Байт','Килобайт','Бит','Мегабайт'],2,'Ақпараттың ең кіші өлшем бірлігі — бит.']]},
+ {name:'Ағылшын тілі',icon:'🇬🇧',desc:'Grammar және vocabulary',q:[
+  ['Choose the correct form: She ___ to school every day.',['go','goes','going','gone'],1,'Present Simple: he/she/it формасында етістікке -s/-es жалғанады.'],
+  ['What is the past form of “go”?',['goed','gone','went','going'],2,'“Go” етістігінің Past Simple формасы — went.'],
+  ['Choose the opposite of “difficult”.',['hard','easy','strong','late'],1,'“Difficult” сөзінің антонимі — “easy”.'],
+  ['There ___ two books on the table.',['is','am','are','be'],2,'Көпше бастауышпен “there are” қолданылады.'],
+  ['I have lived here ___ 2020.',['for','since','at','during'],1,'Нақты басталу уақытымен Present Perfect шақта “since” қолданылады.']]}
+];
+let current=0,index=0,chosen=null,score=0,finished=false;let history=JSON.parse(localStorage.getItem('ubtpro_history')||'[]');
+const $=id=>document.getElementById(id);
+function renderSubjects(){$('subjectGrid').innerHTML=subjects.map((s,i)=>`<button class="card subject" data-sub="${i}"><span class="emoji">${s.icon}</span><span><strong>${s.name}</strong><small>${s.desc}</small></span><span class="arrow">›</span></button>`).join('');document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>selectSubject(+b.dataset.sub));$('subjectTabs').innerHTML=subjects.map((s,i)=>`<button class="chip ${i===current?'active':''}" data-tab="${i}">${s.icon} ${s.name}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectSubject(+b.dataset.tab))}
+function selectSubject(i){current=i;index=0;score=0;chosen=null;finished=false;renderSubjects();renderQuestion();$('quizTitle').textContent=subjects[current].name;$('quizCount').textContent=subjects[current].q.length+' сұрақ'}
+function renderQuestion(){let q=subjects[current].q[index];$('quizStep').textContent=(index+1)+' / '+subjects[current].q.length;$('quizProgress').style.width=((index+1)/subjects[current].q.length*100)+'%';$('quizArea').innerHTML=`<div class="question"><b>${index+1}. ${q[0]}</b><div class="answers">${q[1].map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}) ${a}</button>`).join('')}</div><div id="feedback" class="feedback"></div></div>`;document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>choose(+b.dataset.answer));$('next').disabled=true;$('next').textContent=index===subjects[current].q.length-1?'Нәтижені көру':'Келесі сұрақ →'}
+function choose(i){if(chosen!==null)return;chosen=i;let q=subjects[current].q[index];if(i===q[2])score++;document.querySelectorAll('[data-answer]').forEach((b,n)=>{if(n===q[2])b.classList.add('correct');else if(n===i)b.classList.add('wrong');b.disabled=true});$('feedback').textContent=(i===q[2]?'Дұрыс! ':'Қате. ')+q[3];$('next').disabled=false}
+function finish(){finished=true;let percent=Math.round(score/subjects[current].q.length*100);history.push({subject:subjects[current].name,score, total:subjects[current].q.length,percent,date:new Date().toLocaleDateString('kk-KZ')});localStorage.setItem('ubtpro_history',JSON.stringify(history));$('quizArea').innerHTML='';$('quizStep').textContent='Аяқталды';$('quizProgress').style.width='100%';$('quizResult').classList.remove('hidden');$('quizResult').innerHTML=`<h3>Тест аяқталды! 🎉</h3><div style="font-size:32px;font-weight:900;color:#d65f8d">${score} / ${subjects[current].q.length} · ${percent}%</div><p>${percent>=80?'Өте жақсы нәтиже! Осы қарқынды сақта.':percent>=60?'Жақсы! Қате кеткен тақырыптарды қайтала.':'Қайта дайындалып, тестті тағы орындап көр.'}</p><button class="btn" onclick="selectSubject(${current})">Қайта тапсыру</button>`;$('next').disabled=true;$('next').classList.add('hidden');renderProgress()}
+$('next').onclick=()=>{if(chosen===null)return;if(index<subjects[current].q.length-1){index++;chosen=null;renderQuestion()}else finish()};
+$('restart').onclick=()=>{selectSubject(current);$('quizResult').classList.add('hidden');$('next').classList.remove('hidden')};
+function renderProgress(){$('attempts').textContent=history.length;$('average').textContent=history.length?Math.round(history.reduce((a,b)=>a+b.percent,0)/history.length)+'%':'—';$('best').textContent=history.length?Math.max(...history.map(x=>x.percent))+'%':'—';$('subjectProgress').innerHTML=subjects.map(s=>{let arr=history.filter(h=>h.subject===s.name);let avg=arr.length?Math.round(arr.reduce((a,b)=>a+b.percent,0)/arr.length):0;return `<div><b>${s.name}</b><span style="float:right;color:#d65f8d">${arr.length?avg+'%':'Әзірге тест жоқ'}</span><div class="progress"><i style="width:${avg}%"></i></div></div>`}).join('')}
+$('clearProgress').onclick=()=>{if(confirm('Барлық тест нәтижесін өшіресің бе?')){history=[];localStorage.removeItem('ubtpro_history');renderProgress()}}
+function previewFile(file){if(!file)return;$('preview').innerHTML='';let img=document.createElement('img');img.className='file-preview';img.src=URL.createObjectURL(file);$('preview').appendChild(img);let p=document.createElement('p');p.className='muted';p.textContent='Таңдалған фото: '+file.name;$('preview').appendChild(p)}
+$('gallery').onchange=e=>previewFile(e.target.files[0]);$('camera').onchange=e=>previewFile(e.target.files[0]);
+renderSubjects();selectSubject(0);renderProgress();
 </script>
 </body></html>
