@@ -30,7 +30,7 @@ footer{text-align:center;color:var(--muted);padding:28px}
 </style>
 </head>
 <body>
-<header><div class="logo">ҰБТ <span>PRO</span></div><nav><a href="#subjects">Пәндер</a><a href="#practice">Тест тапсыру</a><a href="#photo">Фото-тест</a><a href="#progress">Нәтижелерім</a></nav></header>
+<header><div class="logo">ҰБТ <span>PRO</span></div><nav><a href="#subjects">Пәндер</a><a href="#practice">Тест тапсыру</a><a href="#library">Білім қоры</a><a href="#photo">Фото-тест</a><a href="#progress">Нәтижелерім</a></nav></header>
 <main class="wrap">
 <section class="hero">
  <div><div class="pink"><b>ҰБТ-ҒА ЖҮЙЕЛІ ДАЙЫНДЫҚ</b></div><h1>Бүгін дайындал —<br><span class="pink">ертең мақсатыңа жет!</span></h1><p class="muted">Пәндерді таңда, тақырыптарды қайтала, тест тапсыр және өз прогресіңді бақыла. Барлығы бір жерде.</p><button class="btn" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">Дайындықты бастау →</button></div>
@@ -48,6 +48,25 @@ footer{text-align:center;color:var(--muted);padding:28px}
  <div id="quizArea"></div>
  <div class="quiz-top" style="margin-top:13px"><button class="btn secondary" id="restart">Қайта бастау</button><button class="btn" id="next" disabled>Келесі сұрақ →</button></div>
  <div id="quizResult" class="resultbox hidden"></div>
+</div></section>
+
+
+<section class="section" id="library"><div class="section-head"><div><h2>Шексіз кеңейетін білім қоры</h2><div class="muted">Жаңа тақырыптар мен сұрақтарды қосып, іздеп, тест базасын күн сайын толықтыр.</div></div></div>
+<div class="columns">
+ <div class="card"><h3>➕ Жаңа тест сұрағын қосу</h3>
+ <label for="addSubject"><b>Пән</b></label><select id="addSubject" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px"></select>
+ <label for="newQuestion"><b>Сұрақ</b></label><textarea id="newQuestion" rows="2" placeholder="Сұрақ мәтінін енгіз..." style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px;font:inherit"></textarea>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+  <input id="opt0" placeholder="A жауабы" style="min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px">
+  <input id="opt1" placeholder="B жауабы" style="min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px">
+  <input id="opt2" placeholder="C жауабы" style="min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px">
+  <input id="opt3" placeholder="D жауабы" style="min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px">
+ </div>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><label for="correct"><b>Дұрыс жауап:</b></label><select id="correct" style="padding:9px;border:1px solid var(--line);border-radius:9px"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+ <input id="explanation" placeholder="Қысқаша түсіндірме (міндетті емес)" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:10px 0">
+ <button class="btn" id="saveQuestion">Білім қорына сақтау</button><p class="muted" id="saveMessage" style="font-size:13px"></p>
+ </div>
+ <div class="card"><h3>🔎 Білім қорынан іздеу</h3><input id="searchBank" placeholder="Сұрақ немесе тақырып бойынша іздеу..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0"><div id="bankStats" class="pink" style="font-weight:800"></div><div id="bankResults" class="muted" style="font-size:14px;margin-top:10px;max-height:300px;overflow:auto"></div><p class="muted" style="font-size:12px">Қосылған сұрақтар осы браузерде сақталады. Барлық оқушыға ортақ, бұлттағы шексіз база үшін сервер мен дерекқор қажет.</p></div>
 </div></section>
 
 <section class="section" id="photo"><div class="section-head"><div><h2>Фото арқылы тапсырма қосу</h2><div class="muted">Оқулықтағы немесе дәптердегі тапсырманың суретін таңда.</div></div></div>
@@ -79,6 +98,41 @@ const subjects=[
   ['Бір аптада неше сағат бар?',['148','156','168','172'],2,'7 × 24 = 168 сағат.']]},
  {name:'Оқу сауаттылығы',icon:'📖',desc:'Мәтінді түсіну және талдау',q:[
   ['Мәтіннің негізгі ойын анықтау үшін неге назар аударамыз?',['Тек тақырыпқа','Негізгі ақпарат пен автор ойына','Тек соңғы сөйлемге','Сөз санына'],1,'Негізгі ой мәтіндегі басты ақпарат пен автор жеткізген пікірден анықталады.'],
+  ['Мәтіндегі нақты дерек дегеніміз не?',['Автордың болжамы','Дәлелдеуге болатын ақпарат','Оқырман сезімі','Көркем теңеу'],1,'Нақты дерек тексеруге болатын ақпаратты білдіреді.'],
+  ['Абзац не үшін қолданылады?',['Ойды бөліктерге бөлу үшін','Мәтінді ұзарту үшін','Сөзді қысқарту үшін','Тақырыпты жасыру үшін'],0,'Абзац мәтіндегі мағыналық бөліктерді ажыратады.'],
+  ['Автор көзқарасын қайдан байқауға болады?',['Тек тыныс белгіден','Пікір мен бағалауыш сөздерден','Әріп санынан','Бет нөмірінен'],1,'Автор көзқарасы пікір, бағалау және қорытынды арқылы байқалады.'],
+  ['Мәтінге ең дәл тақырып қандай болады?',['Кездейсоқ атау','Негізгі ойды қамтитын атау','Ең ұзын сөйлем','Бірінші сөз'],1,'Тақырып мәтіннің негізгі мазмұнын ашуы керек.']]},
+ {name:'Қазақстан тарихы',icon:'🏛️',desc:'Тарихи кезеңдер мен оқиғалар',q:[
+  ['Қазақстан тәуелсіздігін қашан жариялады?',['1990 ж. 25 қазан','1991 ж. 16 желтоқсан','1992 ж. 4 маусым','1993 ж. 15 қараша'],1,'Қазақстанның мемлекеттік тәуелсіздігі 1991 жылғы 16 желтоқсанда жарияланды.'],
+  ['Қазақ хандығының негізін қалаған хандар?',['Абылай мен Әбілқайыр','Керей мен Жәнібек','Қасым мен Хақназар','Тәуке мен Есім'],1,'Қазақ хандығының негізін Керей мен Жәнібек қалады.'],
+  ['Қазақстанның ұлттық валютасы қалай аталады?',['Сом','Теңге','Рубль','Манат'],1,'Теңге 1993 жылғы 15 қарашада айналымға енгізілді.'],
+  ['«Алтын адам» қай қорғаннан табылды?',['Бесшатыр','Есік','Берел','Шілікті'],1,'Алтын адам Есік қорғанынан табылды.'],
+  ['Қазақ хандығы құрылған ғасыр?',['XIII ғасыр','XIV ғасыр','XV ғасыр','XVII ғасыр'],2,'Қазақ хандығы XV ғасырдың ортасында құрылды.']]},
+ {name:'Информатика',icon:'💻',desc:'Алгоритмдер, ақпарат, программалау',q:[
+  ['1 байтта неше бит бар?',['4','8','16','32'],1,'1 байт = 8 бит.'],
+  ['Алгоритм дегеніміз не?',['Компьютер бөлшегі','Мәселені шешу қадамдарының реті','Ақпарат өлшемі','Бағдарлама тілі ғана'],1,'Алгоритм — мақсатқа жетуге арналған нақты қадамдар тізбегі.'],
+  ['Екілік санау жүйесінде қандай цифрлар қолданылады?',['0 және 1','1 және 2','0–9','A–F'],0,'Екілік жүйеде тек 0 және 1 цифрлары қолданылады.'],
+  ['HTML не үшін қолданылады?',['Веб-беттің құрылымын белгілеу','Сурет салу ғана','Дыбыс жазу','Компьютерді жөндеу'],0,'HTML веб-беттің құрылымын сипаттайды.'],
+  ['Ақпараттың ең кіші өлшем бірлігі?',['Байт','Килобайт','Бит','Мегабайт'],2,'Ақпараттың ең кіші өлшем бірлігі — бит.']]},
+ {name:'Ағылшын тілі',icon:'🇬🇧',desc:'Grammar және vocabulary',q:[
+  ['Choose the correct form: She ___ to school every day.',['go','goes','going','gone'],1,'Present Simple: he/she/it формасында етістікке -s/-es жалғанады.'],
+  ['What is the past form of “go”?',['goed','gone','went','going'],2,'“Go” етістігінің Past Simple формасы — went.'],
+  ['Choose the opposite of “difficult”.',['hard','easy','strong','late'],1,'“Difficult” сөзінің антонимі — “easy”.'],
+  ['There ___ two books on the table.',['is','am','are','be'],2,'Көпше бастауышпен “there are” қолданылады.'],
+  ['I have lived here ___ 2020.',['for','since','at','during'],1,'Нақты басталу уақытымен Present Perfect шақта “since” қолданылады.']]}
+];
+let current=0,index=0,chosen=null,score=0,finished=false;let history=JSON.parse(localStorage.getItem('ubtpro_history')||'[]');
+const $=id=>document.getElementById(id);
+function renderSubjects(){$('subjectGrid').innerHTML=subjects.map((s,i)=>`<button class="card subject" data-sub="${i}"><span class="emoji">${s.icon}</span><span><strong>${s.name}</strong><small>${s.desc}</small></span><span class="arrow">›</span></button>`).join('');document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>selectSubject(+b.dataset.sub));$('subjectTabs').innerHTML=subjects.map((s,i)=>`<button class="chip ${i===current?'active':''}" data-tab="${i}">${s.icon} ${s.name}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectSubject(+b.dataset.tab))}
+function selectSubject(i){current=i;index=0;score=0;chosen=null;finished=false;renderSubjects();renderQuestion();$('quizTitle').textContent=subjects[current].name;$('quizCount').textContent=subjects[current].q.length+' сұрақ'}
+function renderQuestion(){let q=subjects[current].q[index];$('quizStep').textContent=(index+1)+' / '+subjects[current].q.length;$('quizProgress').style.width=((index+1)/subjects[current].q.length*100)+'%';$('quizArea').innerHTML=`<div class="question"><b>${index+1}. ${q[0]}</b><div class="answers">${q[1].map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}) ${a}</button>`).join('')}</div><div id="feedback" class="feedback"></div></div>`;document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>choose(+b.dataset.answer));$('next').disabled=true;$('next').textContent=index===subjects[current].q.length-1?'Нәтижені көру':'Келесі сұрақ →'}
+function choose(i){if(chosen!==null)return;chosen=i;let q=subjects[current].q[index];if(i===q[2])score++;document.querySelectorAll('[data-answer]').forEach((b,n)=>{if(n===q[2])b.classList.add('correct');else if(n===i)b.classList.add('wrong');b.disabled=true});$('feedback').textContent=(i===q[2]?'Дұрыс! ':'Қате. ')+q[3];$('next').disabled=false}
+function finish(){finished=true;let percent=Math.round(score/subjects[current].q.length*100);history.push({subject:subjects[current].name,score, total:subjects[current].q.length,percent,date:new Date().toLocaleDateString('kk-KZ')});localStorage.setItem('ubtpro_history',JSON.stringify(history));$('quizArea').innerHTML='';$('quizStep').textContent='Аяқталды';$('quizProgress').style.width='100%';$('quizResult').classList.remove('hidden');$('quizResult').innerHTML=`<h3>Тест аяқталды! 🎉</h3><div style="font-size:32px;font-weight:900;color:#d65f8d">${score} / ${subjects[current].q.length} · ${percent}%</div><p>${percent>=80?'Өте жақсы нәтиже! Осы қарқынды сақта.':percent>=60?'Жақсы! Қате кеткен тақырыптарды қайтала.':'Қайта дайындалып, тестті тағы орындап көр.'}</p><button class="btn" onclick="selectSubject(${current})">Қайта тапсыру</button>`;$('next').disabled=true;$('next').classList.add('hidden');renderProgress()}
+$('next').onclick=()=>{if(chosen===null)return;if(index<subjects[current].q.length-1){index++;chosen=null;renderQuestion()}else finish()};
+$('restart').onclick=()=>{selectSubject(current);$('quizResult').classList.add('hidden');$('next').classList.remove('hidden')};
+function renderProgress(){$('attempts').textContent=history.length;$('average').textContent=history.length?Math.round(history.reduce((a,b)=>a+b.percent,0)/history.length)+'%':'—';$('best').textContent=history.length?Math.max(...history.map(x=>x.percent))+'%':'—';$('subjectProgress').innerHTML=subjects.map(s=>{let arr=history.filter(h=>h.subject===s.name);let avg=arr.length?Math.round(arr.reduce((a,b)=>a+b.percent,0)/arr.length):0;return `<div><b>${s.name}</b><span style="float:right;color:#d65f8d">${arr.length?avg+'%':'Әзірге тест жоқ'}</span><div class="progress"><i style="width:${avg}%"></i></div></div>`}).join('')}
+$('clearProgress').onclick=()=>{if(confirm('Барлық тест нәтижесін өшіресің бе?')){history=[];localStorage.removeItem('ubtpro_history');renderProgress()}}
+function previewFile(file){if(!file)return;$('preview').innerHTML='';let  ['Мәтіннің негізгі ойын анықтау үшін неге назар аударамыз?',['Тек тақырыпқа','Негізгі ақпарат пен автор ойына','Тек соңғы сөйлемге','Сөз санына'],1,'Негізгі ой мәтіндегі басты ақпарат пен автор жеткізген пікірден анықталады.'],
   ['Мәтіндегі нақты дерек дегеніміз не?',['Автордың болжамы','Дәлелдеуге болатын ақпарат','Оқырман сезімі','Көркем теңеу'],1,'Нақты дерек тексеруге болатын ақпаратты білдіреді.'],
   ['Абзац не үшін қолданылады?',['Ойды бөліктерге бөлу үшін','Мәтінді ұзарту үшін','Сөзді қысқарту үшін','Тақырыпты жасыру үшін'],0,'Абзац мәтіндегі мағыналық бөліктерді ажыратады.'],
   ['Автор көзқарасын қайдан байқауға болады?',['Тек тыныс белгіден','Пікір мен бағалауыш сөздерден','Әріп санынан','Бет нөмірінен'],1,'Автор көзқарасы пікір, бағалау және қорытынды арқылы байқалады.'],
